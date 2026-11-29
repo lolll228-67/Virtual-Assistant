@@ -19,4 +19,31 @@ int main()
     }
     girlSprite.setTexture(textureOpen);
     girlSprite.setPosition(300.f, 200.f);
+    bool isHovered = false;
+    while (window.isOpen())
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        sf::Vector2i mousePos = sf::Mouse::getPosition(window);
+        if (girlSprite.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
+        {
+            if (!isHovered) 
+            {
+                isHovered = true;
+                girlSprite.setTexture(textureClosed);
+            }
+        }
+        else
+        {
+            if (!isHovered)
+            {
+                isHovered = false;
+                girlSprite.setTexture(textureOpen);
+            }
+        }
+    }
 }
