@@ -1,24 +1,43 @@
 ﻿// ConsoleApplication1.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
 //
 #include <SFML/Graphics.hpp>
+#include <Windows.h>
 #include <iostream>
 
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    sf::RenderWindow window(sf::VideoMode(800, 600), "My Assistant");
+    const unsigned int width = 500;
+    const unsigned int height = 500;
+    sf::RenderWindow window(sf::VideoMode(width, height), "My Assistant", sf::Style::None);
     window.setFramerateLimit(60);
-    sf::Texture textureOpen, textureClosed;
-    sf::Sprite girlSprite;
-
-    if (!textureOpen.loadFromFile("girl_open.png") || !textureClosed.loadFromFile("girl_closed.png"))
+    HWND hwnd = window.getSystemHandle();
+    if (hwnd)
     {
-        std::cout << "ОШИБКА: Не найдены файлы картинок!" << std::endl;
-        std::cout << "Положите girl_open.png и girl_closed.png в папку, где находится .exe файл." << std::endl;
+        LONG exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
+        SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_LAYERED | WS_EX_TOOLWINDOW);
+        SetLayeredWindowAttributes(hwnd, RGB(255, 0, 255), 0, LWA_COLORKEY);
+        RECT workArea{};
+        SystemParametersInfo(SPI_GETWORKAREA, 0, &workArea, 0);
+        int posX = workArea.right - static_cast<int>(width);
+        int posY = workArea.bottom - static_cast<int>(height);
+        SetWindowPos(hwnd, HWND_TOPMOST, posX, posY, static_cast<int>(width), static_cast<int>(height), SWP_SHOWWINDOW);
+    }
+    sf::Texture textureOpen, textureClosed;
+    if (!textureOpen.loadFromFile("girl_open.png"))
+    {
+        std::cout << "ОШИБКА: Не удалось загрузить girl_open.png!\n";
         return -1;
     }
-    girlSprite.setTexture(textureOpen);
-    girlSprite.setPosition(300.f, 200.f);
+
+    if (!textureClosed.loadFromFile("girl_closed.png"))
+    {
+        std::cout << "ОШИБКА: Не удалось загрузить girl_closed.png!\n";
+        return -1;
+    }
+    sf::Sprite girlSprite(textureOpen);
+    girlSprite.setScale(0.2f, 0.2f);
+    girlSprite.setPosition(50.f, 50.f);
     bool isHovered = false;
     while (window.isOpen())
     {
@@ -28,24 +47,29 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
-        sf::Vector2i mousePos = sf::Mouse::getPosition(window);
-        if (girlSprite.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
+        if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
         {
-            if (!isHovered) 
-            {
-                isHovered = true;
-                girlSprite.setTexture(textureClosed);
-            }
+            window.close();
+        }
+        sf::Vector2i mousePos = sf::Mouse::getPosition(window);
+        bool nowHovered = girlSprite.getGlobalBounds().contains
+        (
+            static_cast<float>(mousePos.x),
+            static_cast<float>(mousePos.y)
+        );
+        if (nowHovered && !isHovered)
+        {
+            isHovered = true;
+            girlSprite.setTexture(textureClosed);
         }
         else
-        {
-            if (isHovered)
+         if (!nowHovered && isHovered)
             {
                 isHovered = false;
                 girlSprite.setTexture(textureOpen);
             }
-        }
-        window.clear(sf::Color::Transparent);
+        
+        window.clear(sf::Color(255, 0, 255, 255));
         window.draw(girlSprite);
         window.display();
     }
