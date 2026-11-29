@@ -39,11 +39,15 @@ int main()
         }
         else
         {
-            if (!isHovered)
+            if (isHovered)
             {
                 isHovered = false;
                 girlSprite.setTexture(textureOpen);
             }
         }
+        window.clear(sf::Color::Transparent);
+        window.draw(girlSprite);
+        window.display();
     }
+    return 0;
 }
