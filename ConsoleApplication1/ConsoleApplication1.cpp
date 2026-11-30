@@ -74,4 +74,12 @@ int main()
         window.display();
     }
     return 0;
+
+    bool showMenu = false;
+    sf::Font font;
+    if (!font.loadFromFile("arial.ttf"))
+    {
+        std::cout << "Ошибка: шрифт arial.ttf не найден!" << std::endl;
+    }
 }
+
