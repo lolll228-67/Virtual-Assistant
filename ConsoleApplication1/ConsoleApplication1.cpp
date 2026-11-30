@@ -38,6 +38,14 @@ int main()
     sf::Sprite girlSprite(textureOpen);
     girlSprite.setScale(0.2f, 0.2f);
     girlSprite.setPosition(50.f, 50.f);
+
+    bool showMenu = false;
+    sf::Font font;
+    if (!font.loadFromFile("arial.ttf"))
+    {
+        std::cout << "Ошибка: шрифт arial.ttf не найден!" << std::endl;
+    }
+
     bool isHovered = false;
     while (window.isOpen())
     {
@@ -51,6 +59,21 @@ int main()
         {
             window.close();
         }
+
+        if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
+        {
+            sf::Vector2i clickPos = sf::Mouse::getPosition(window);
+            if (girlSprite.getGlobalBounds().contains(static_cast<float>(clickPos.x), static_cast<float>(clickPos.y)))
+            {
+                showMenu = !showMenu;
+            }
+            else
+            {
+                showMenu = false;
+            }
+        }
+
+
         sf::Vector2i mousePos = sf::Mouse::getPosition(window);
         bool nowHovered = girlSprite.getGlobalBounds().contains
         (
@@ -75,11 +98,5 @@ int main()
     }
     return 0;
 
-    bool showMenu = false;
-    sf::Font font;
-    if (!font.loadFromFile("arial.ttf"))
-    {
-        std::cout << "Ошибка: шрифт arial.ttf не найден!" << std::endl;
-    }
 }
 
