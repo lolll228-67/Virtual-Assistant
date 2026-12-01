@@ -63,16 +63,40 @@ int main()
         if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
         {
             sf::Vector2i clickPos = sf::Mouse::getPosition(window);
-            if (girlSprite.getGlobalBounds().contains(static_cast<float>(clickPos.x), static_cast<float>(clickPos.y)))
+            sf::Vector2f clickPosF(static_cast<float>(clickPos.x), static_cast<float>(clickPos.y));
+
+            if (showMenu)
             {
-                showMenu = !showMenu;
+                float menuX = girlSprite.getPosition().x - 80.f;
+                float menuY = girlSprite.getPosition().y + 50.f;
+                float btnWidth = 150.f;
+                float btnHeight = 40.f;
+
+                sf::FloatRect btnCalcRect(menuX, menuY, btnWidth, btnHeight);
+                if (btnCalcRect.contains(clickPosF))
+                {
+                    std::cout << "Калькулятор нажат!" << std::endl;
+                    showMenu = false;
+                }
+
+                sf::FloatRect btnGameRect(menuX, menuY + 45.f, btnWidth, btnHeight);
+                if (btnGameRect.contains(clickPosF))
+                {
+                    std::cout << "Игра нажата!" << std::endl;
+                    showMenu = false;
+                }
+                sf::FloatRect btnCloseRect(menuX, menuY + 90.f, btnWidth, btnHeight);
+                if (btnCloseRect.contains(clickPosF)) {
+                    showMenu = false;
+                }
             }
             else
             {
-                showMenu = false;
+                if (girlSprite.getGlobalBounds().contains(clickPosF)) {
+                    showMenu = true;
+                }
             }
         }
-
 
         sf::Vector2i mousePos = sf::Mouse::getPosition(window);
         bool nowHovered = girlSprite.getGlobalBounds().contains
