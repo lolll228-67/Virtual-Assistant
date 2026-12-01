@@ -4,6 +4,8 @@
 #include <Windows.h>
 #include <iostream>
 
+void RunCalculator();
+
 int main()
 {
     setlocale(LC_ALL, "Russian");
@@ -82,8 +84,9 @@ int main()
                     sf::FloatRect btnCalcRect(menuX, menuY, btnWidth, btnHeight);
                     if (btnCalcRect.contains(clickPosF))
                     {
-                        std::cout << "Калькулятор нажат!" << std::endl;
                         showMenu = false;
+                        RunCalculator();
+                          
                     }
 
                     sf::FloatRect btnGameRect(menuX, menuY + 45.f, btnWidth, btnHeight);
