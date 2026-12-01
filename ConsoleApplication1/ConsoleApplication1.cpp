@@ -37,7 +37,7 @@ int main()
     }
     sf::Sprite girlSprite(textureOpen);
     girlSprite.setScale(0.2f, 0.2f);
-    girlSprite.setPosition(50.f, 50.f);
+    girlSprite.setPosition(150.f, 150.f);
 
     bool showMenu = false;
     sf::Font font;
@@ -94,6 +94,45 @@ int main()
         
         window.clear(sf::Color(255, 0, 255, 255));
         window.draw(girlSprite);
+        if (showMenu)
+        {
+           
+            float menuX = girlSprite.getPosition().x - 80.f;
+            float menuY = girlSprite.getPosition().y + 50.f;
+
+            
+            sf::RectangleShape btnCalc(sf::Vector2f(150.f, 40.f));
+            btnCalc.setPosition(menuX, menuY);
+            btnCalc.setFillColor(sf::Color(50, 50, 50, 255));
+            window.draw(btnCalc);
+
+            sf::Text calcText(L"Калькулятор", font, 18);
+            calcText.setFillColor(sf::Color::White);
+            calcText.setPosition(menuX + 15.f, menuY + 10.f);
+            window.draw(calcText);
+
+            sf::RectangleShape btnGame(sf::Vector2f(150.f, 40.f));
+            btnGame.setPosition(menuX, menuY + 45.f);
+            btnGame.setFillColor(sf::Color(50, 50, 50, 255));
+            window.draw(btnGame);
+
+            sf::Text gameText(L"Мини-игра", font, 18);
+            gameText.setFillColor(sf::Color::White);
+            gameText.setPosition(menuX + 15.f, menuY + 55.f);
+            window.draw(gameText);
+
+           
+            sf::RectangleShape btnClose(sf::Vector2f(150.f, 40.f));
+            btnClose.setPosition(menuX, menuY + 90.f);
+            btnClose.setFillColor(sf::Color(50, 50, 50, 255));
+            window.draw(btnClose);
+
+            sf::Text closeText(L"Закрыть", font, 18);
+            closeText.setFillColor(sf::Color::White);
+            closeText.setPosition(menuX + 15.f, menuY + 100.f);
+            window.draw(closeText);
+        }
+
         window.display();
     }
     return 0;
