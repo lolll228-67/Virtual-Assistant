@@ -1,10 +1,12 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <string>
+#include <vector>
+#include <cmath>
 
 void RunCalculator()
 {
-    sf::RenderWindow calcWindow(sf::VideoMode(400, 500), "Calculator");
+    sf::RenderWindow calcWindow(sf::VideoMode(400, 700), "Calculator");
     sf::Font font;
     font.loadFromFile("arial.ttf");
 
@@ -14,18 +16,80 @@ void RunCalculator()
     char operation = ' ';
     bool isNewNumber = true;
 
-    sf::Text displayText(displayStr, font, 40);
+    sf::Text displayText(displayStr, font, 60);
     displayText.setFillColor(sf::Color::White);
-    displayText.setPosition(10.f, 10.f);
-
-    std::string keys[4][4] = 
+    
+    struct Button
     {
-       { "7", "8", "9", "/" },
-       { "4", "5", "6", "*" },
-       { "1", "2", "3", "-" },
-       { "C", "0", "=", "+" }
+        sf::CircleShape shape;
+        sf::Text text;
+        std::string value;
     };
 
+    std::vector<Button> buttons;
+
+    std::string keys[5][4] = 
+    {
+       { "C", "X", "%", "/" },
+       { "7", "8", "9", "*" },
+       { "4", "5", "6", "-" },
+       { "1", "2", "3", "+" },
+       { "=)", "0", ",", "=" }
+    };
+
+    float startX = 40.f;
+    float startY = 270.f;
+    float btnRadius = 40.f;
+    float spacing = 85.f;
+
+    for (int row = 0; row < 5; row++)
+    {
+        for (int col = 0; col < 4; col++)
+        {
+            Button btn;
+            btn.value = keys[row][col];
+            btn.shape.setRadius(btnRadius);
+            float xPos = startX + col * spacing;
+            float yPos = startY + row * spacing;
+            btn.shape.setPosition(xPos, yPos);
+
+            if (btn.value == "=")
+            {
+                btn.shape.setFillColor(sf::Color(30, 150, 120));
+            }
+            else if (btn.value == "C" || btn.value == "X")
+            {
+                btn.shape.setFillColor(sf::Color(50, 50, 50));
+            }
+            else if (btn.value == "+" || btn.value == "-" || btn.value == "*" || btn.value == "/")
+            {
+                btn.shape.setFillColor(sf::Color(60, 60, 60));
+            }
+            else
+            {
+                btn.shape.setFillColor(sf::Color(40, 40, 40));
+            }
+
+            btn.text.setFont(font);
+            btn.text.setString(btn.value);
+            btn.text.setCharacterSize(24);
+
+            if (btn.value == "C" || btn.value == "X")
+            {
+                btn.text.setFillColor(sf::Color(255, 100, 100));
+            }
+            else
+            {
+                btn.text.setFillColor(sf::Color::White);
+            }
+
+            sf::FloatRect textBounds = btn.text.getLocalBounds();
+            btn.text.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
+            btn.text.setPosition(btn.shape.getPosition().x + btnRadius, btn.shape.getPosition().y + btnRadius - 5.f);
+
+            buttons.push_back(btn);
+        }
+    }
     while (calcWindow.isOpen())
     {
         sf::Event event;
@@ -39,56 +103,92 @@ void RunCalculator()
             if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
             {
                 sf::Vector2i mousePos = sf::Mouse::getPosition(calcWindow);
+                sf::Vector2f mousePosF(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y));
 
-                for (int row = 0; row < 4; row++) 
+                for (auto& btn : buttons)
                 {
-                    for (int col = 0; col < 4; col++) 
+                    if (btn.shape.getGlobalBounds().contains(mousePosF.x, mousePosF.y))
                     {
-                        float x = 10.f + col * 95.f;
-                        float y = 100.f + row * 90.f;
-                        sf::FloatRect btnRect(x, y, 90.f, 80.f);
+                        std::string key = btn.value;
 
-                        if (btnRect.contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
+                        if (key == "C") {
+                            result = 0; currentNumber = 0; displayStr = "0"; operation = ' ';
+                            isNewNumber = true;
+                        }
+                        else if (key == "X") 
                         {
-                            std::string key = keys[row][col];
-
-                            if (key == "C") 
+                            if (displayStr.length() > 1) displayStr.pop_back();
+                            else displayStr = "0";
+                        }
+                        else if (key == "%") 
+                        {
+                            if (!displayStr.empty()) 
                             {
-                                result = 0; currentNumber = 0; displayStr = "0"; operation = ' ';
-                                isNewNumber = true;
+                                float val = std::stof(displayStr);
+                                val = val / 100.0f;
+                                displayStr = std::to_string(val);
+                                displayStr.erase(displayStr.find_last_not_of('0') + 1, std::string::npos);
+                                if (displayStr.back() == '.') displayStr.pop_back();
                             }
-                            else if (key == "=") 
+                        }
+                        else if (key == "=") 
+                        {
+                            if (operation != ' ' && !isNewNumber)
                             {
-                                if (operation == '+') result += currentNumber;
-                                else if (operation == '-') result -= currentNumber;
-                                else if (operation == '*') result *= currentNumber;
+                                float secondNumber = std::stof(displayStr);
+                                if (operation == '+') result = currentNumber + secondNumber;
+                                else if (operation == '-') result = currentNumber - secondNumber;
+                                else if (operation == '*') result = currentNumber * secondNumber;
                                 else if (operation == '/')
-                                { 
-                                    if (currentNumber != 0) result /= currentNumber; 
+                                {
+                                    if (secondNumber != 0) result = currentNumber / secondNumber;
+                                    else result = 0;
                                 }
 
                                 displayStr = std::to_string(result);
                                 displayStr.erase(displayStr.find_last_not_of('0') + 1, std::string::npos);
-                                displayStr.erase(displayStr.find_last_not_of('.') + 1, std::string::npos);
+                                if (displayStr.back() == '.') displayStr.pop_back();
+
                                 isNewNumber = true;
+                                operation = ' ';
                             }
-                            else if (key == "+" || key == "-" || key == "*" || key == "/") 
+                        }
+                        else if (key == "+" || key == "-" || key == "*" || key == "/")
+                        {
+                            if (!isNewNumber)
                             {
                                 currentNumber = std::stof(displayStr);
                                 operation = key[0];
                                 isNewNumber = true;
+                                displayStr = "";
                             }
-                            else
+                        }
+                        else if (key == "=)") 
+                        {
+                            displayStr = "xexe";
+                            isNewNumber = true;
+                        }
+                        else if (key == ",")
+                        {
+                            if (isNewNumber) 
                             {
-                                if (isNewNumber)
-                                {
-                                    displayStr = key;
-                                    isNewNumber = false;
-                                }
-                                else 
-                                {
-                                    displayStr += key;
-                                }
+                                displayStr = "0.";
+                                isNewNumber = false;
+                            }
+                            else if (displayStr.find('.') == std::string::npos)
+                            {
+                                displayStr += ".";
+                            }
+                        }
+                        else {
+                            if (isNewNumber)
+                            {
+                                displayStr = key;
+                                isNewNumber = false;
+                            }
+                            else 
+                            {
+                                displayStr += key;
                             }
                         }
                     }
@@ -96,44 +196,22 @@ void RunCalculator()
             }
         }
 
-       
-        calcWindow.clear(sf::Color(30, 30, 30));
-
-        sf::RectangleShape screen(sf::Vector2f(380.f, 80.f));
-        screen.setPosition(10.f, 10.f);
-        screen.setFillColor(sf::Color(50, 50, 50));
-        calcWindow.draw(screen);
+        calcWindow.clear(sf::Color(20, 20, 20)); 
 
         displayText.setString(displayStr);
+        sf::FloatRect textBounds = displayText.getLocalBounds();
+        displayText.setPosition(380.f - textBounds.width, 150.f);
         calcWindow.draw(displayText);
 
-        for (int row = 0; row < 4; row++)
+        for (const auto& btn : buttons)
         {
-            for (int col = 0; col < 4; col++) 
-            {
-                float x = 10.f + col * 95.f;
-                float y = 100.f + row * 90.f;
-
-                sf::RectangleShape button(sf::Vector2f(90.f, 80.f));
-                button.setPosition(x, y);
-                button.setFillColor(sf::Color(80, 80, 80));
-                calcWindow.draw(button);
-
-                sf::Text btnText(keys[row][col], font, 30);
-                btnText.setFillColor(sf::Color::White);
-                sf::FloatRect textRect = btnText.getLocalBounds();
-                btnText.setOrigin(textRect.left + textRect.width / 2.0f, textRect.top + textRect.height / 2.0f);
-                btnText.setPosition(x + 45.f, y + 40.f);
-
-                calcWindow.draw(btnText);
-            }
+            calcWindow.draw(btn.shape);
+            calcWindow.draw(btn.text);
         }
 
         calcWindow.display();
     }
 }
-   
-
 
 
 
