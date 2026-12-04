@@ -5,6 +5,7 @@
 #include <iostream>
 
 void RunCalculator();
+void RunWordGame();
 
 int main()
 {
@@ -92,8 +93,8 @@ int main()
                     sf::FloatRect btnGameRect(menuX, menuY + 45.f, btnWidth, btnHeight);
                     if (btnGameRect.contains(clickPosF))
                     {
-                        std::cout << "Игра нажата!" << std::endl;
                         showMenu = false;
+                        RunWordGame();
                     }
                     sf::FloatRect btnCloseRect(menuX, menuY + 90.f, btnWidth, btnHeight);
                     if (btnCloseRect.contains(clickPosF)) {
