@@ -137,3 +137,66 @@ for (int i = 0; i < 3; i++) {
 }
 
 bool answered = false;
+while (gameWindow.isOpen())
+{
+    sf::Event event;
+    while (gameWindow.pollEvent(event))
+    {
+        if (event.type == sf::Event::Closed)
+            gameWindow.close();
+        if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+            gameWindow.close();
+
+        if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
+        {
+            sf::Vector2i mousePos = sf::Mouse::getPosition(gameWindow);
+            sf::Vector2f mousePosF(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y));
+
+            if (!answered) {
+                for (int i = 0; i < 3; i++) {
+                    if (answerButtons[i].getGlobalBounds().contains(mousePosF)) {
+                        answered = true;
+
+                        if (i == correctAnswerIndex) {
+                            answerButtons[i].setFillColor(sf::Color::Green);
+                        }
+                        else {
+                            answerButtons[i].setFillColor(sf::Color::Red);
+                            answerButtons[correctAnswerIndex].setFillColor(sf::Color::Green);
+                        }
+                    }
+                }
+            }
+            else {
+                answered = false;
+                for (int i = 0; i < 3; i++) answerButtons[i].setFillColor(sf::Color(60, 60, 60));
+                generateQuestion();
+            }
+        }
+    }
+
+    englishText.setString(dictionary[currentWordIndex].english);
+    sf::FloatRect engBounds = englishText.getLocalBounds();
+    englishText.setOrigin(engBounds.left + engBounds.width / 2.0f, engBounds.top + engBounds.height / 2.0f);
+    englishText.setPosition(300.f, 100.f);
+
+    for (int i = 0; i < 3; i++) {
+        answerTexts[i].setString(options[i]);
+        sf::FloatRect textBounds = answerTexts[i].getLocalBounds();
+        answerTexts[i].setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
+        answerTexts[i].setPosition(300.f, 230.f + i * 80.f);
+    }
+
+    gameWindow.clear(sf::Color(40, 40, 40));
+    gameWindow.draw(englishText);
+
+    for (int i = 0; i < 3; i++) {
+        gameWindow.draw(answerButtons[i]);
+        gameWindow.draw(answerTexts[i]);
+    }
+
+    gameWindow.display();
+}
+}
+
+
