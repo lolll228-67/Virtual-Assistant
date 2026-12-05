@@ -76,3 +76,43 @@ void RunWordGame()
         return;
     }
 
+    std::mt19937 gen(static_cast<unsigned>(time(0)));
+    int currentWordIndex = 0;
+    int correctAnswerIndex = 0;
+    std::vector<sf::String> options;
+
+    auto generateQuestion = [&]() {
+        std::uniform_int_distribution<> distrDict(0, dictionary.size() - 1);
+        std::uniform_int_distribution<> distrBag(0, russianBag.size() - 1);
+
+        currentWordIndex = distrDict(gen);
+
+        options.clear();
+        options.push_back(dictionary[currentWordIndex].russian);
+
+        while (options.size() < 3) {
+            int r = distrBag(gen);
+            sf::String wrongWord = russianBag[r];
+
+            bool isDuplicate = false;
+            for (const auto& opt : options) {
+                if (opt == wrongWord) isDuplicate = true;
+            }
+
+            if (!isDuplicate) {
+                options.push_back(wrongWord);
+            }
+        }
+
+        std::shuffle(options.begin(), options.end(), gen);
+
+        for (int i = 0; i < 3; i++) {
+            if (options[i] == dictionary[currentWordIndex].russian) {
+                correctAnswerIndex = i;
+                break;
+            }
+        }
+        };
+
+    generateQuestion();
+}
