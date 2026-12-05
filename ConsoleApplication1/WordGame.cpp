@@ -115,4 +115,25 @@ void RunWordGame()
         };
 
     generateQuestion();
+
+sf::Text englishText;
+englishText.setFont(font);
+englishText.setCharacterSize(50);
+englishText.setFillColor(sf::Color::White);
+
+sf::RectangleShape answerButtons[3];
+sf::Text answerTexts[3];
+
+for (int i = 0; i < 3; i++) {
+    answerButtons[i].setSize(sf::Vector2f(400.f, 60.f));
+    answerButtons[i].setPosition(100.f, 200.f + i * 80.f);
+    answerButtons[i].setFillColor(sf::Color(60, 60, 60));
+    answerButtons[i].setOutlineThickness(2.f);
+    answerButtons[i].setOutlineColor(sf::Color::Black);
+
+    answerTexts[i].setFont(font);
+    answerTexts[i].setCharacterSize(30);
+    answerTexts[i].setFillColor(sf::Color::White);
 }
+
+bool answered = false;
