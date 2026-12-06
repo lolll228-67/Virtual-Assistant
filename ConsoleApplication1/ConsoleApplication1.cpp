@@ -7,6 +7,7 @@
 void RunCalculator();
 void RunWordGame();
 void RunNotes();
+void RunReminders();
 
 int main()
 {
@@ -79,7 +80,7 @@ int main()
                 if (showMenu)
                 {
                     float menuX = girlSprite.getPosition().x - 80.f;
-                    float menuY = girlSprite.getPosition().y + 20.f;
+                    float menuY = girlSprite.getPosition().y - 40.f;
                     float btnWidth = 150.f;
                     float btnHeight = 40.f;
 
@@ -107,8 +108,16 @@ int main()
                         continue;
                     }
 
+                    sf::FloatRect btnRemindersRect(menuX, menuY + 135.f, btnWidth, btnHeight);
+                    if (btnRemindersRect.contains(clickPosF))
+                    {
+                        showMenu = false;
+                        RunReminders();
+                        continue;
+                    }
 
-                    sf::FloatRect btnCloseRect(menuX, menuY + 135.f, btnWidth, btnHeight);
+
+                    sf::FloatRect btnCloseRect(menuX, menuY + 180.f, btnWidth, btnHeight);
                     if (btnCloseRect.contains(clickPosF)) 
                     {
                         showMenu = false;
@@ -146,9 +155,8 @@ int main()
         window.draw(girlSprite);
         if (showMenu)
         {
-           
             float menuX = girlSprite.getPosition().x - 80.f;
-            float menuY = girlSprite.getPosition().y + 20.f;
+            float menuY = girlSprite.getPosition().y - 40.f;
 
             
             sf::RectangleShape btnCalc(sf::Vector2f(150.f, 40.f));
@@ -166,6 +174,7 @@ int main()
             btnGame.setFillColor(sf::Color(50, 50, 50, 255));
             window.draw(btnGame);
 
+
             sf::Text gameText(L"Мини-игра", font, 18);
             gameText.setFillColor(sf::Color::White);
             gameText.setPosition(menuX + 15.f, menuY + 55.f);
@@ -177,19 +186,32 @@ int main()
             btnNotes.setFillColor(sf::Color(50, 50, 50, 255));
             window.draw(btnNotes);
 
+
             sf::Text notesText(L"Заметки", font, 18);
             notesText.setFillColor(sf::Color::White);
             notesText.setPosition(menuX + 15.f, menuY + 100.f);
             window.draw(notesText);
 
+            
+
+            sf::RectangleShape btnReminders(sf::Vector2f(150.f, 40.f));
+            btnReminders.setPosition(menuX, menuY + 135.f);
+            btnReminders.setFillColor(sf::Color(50, 50, 50, 255));
+            window.draw(btnReminders);
+
+            sf::Text remindersText(L"Напоминания", font, 18);
+            remindersText.setFillColor(sf::Color::White);
+            remindersText.setPosition(menuX + 15.f, menuY + 145.f);
+            window.draw(remindersText);
+
             sf::RectangleShape btnClose(sf::Vector2f(150.f, 40.f));
-            btnClose.setPosition(menuX, menuY + 135.f);
+            btnClose.setPosition(menuX, menuY + 180.f);
             btnClose.setFillColor(sf::Color(50, 50, 50, 255));
             window.draw(btnClose);
 
             sf::Text closeText(L"Закрыть", font, 18);
             closeText.setFillColor(sf::Color::White);
-            closeText.setPosition(menuX + 15.f, menuY + 145.f);
+            closeText.setPosition(menuX + 15.f, menuY + 190.f);
             window.draw(closeText);
         }
 

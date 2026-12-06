@@ -4,7 +4,7 @@
 #include <string>
 #include <ctime>
 
-sf::String toSfString(const std::string& str)
+sf::String toRus(const std::string& str)
 {
     return sf::String::fromUtf8(str.begin(), str.end());
 }
@@ -17,7 +17,7 @@ void RunReminders()
     font.loadFromFile("arial.ttf");
     sf::Text titleText;
     titleText.setFont(font);
-    titleText.setString(toSfString("Новое напоминание"));
+    titleText.setString(toRus("Новое напоминание"));
     titleText.setCharacterSize(24);
     titleText.setFillColor(sf::Color::White);
     titleText.setPosition(20.f, 20.f);
@@ -33,7 +33,7 @@ void RunReminders()
 
     sf::Text hintText;
     hintText.setFont(font);
-    hintText.setString(toSfString("Введите данные. Enter - сменить поле / Сохранить"));
+    hintText.setString(toRus("Введите данные. Enter - сменить поле / Сохранить"));
     hintText.setCharacterSize(12);
     hintText.setFillColor(sf::Color::Yellow);
     hintText.setPosition(20.f, 260.f);
@@ -79,9 +79,9 @@ void RunReminders()
             }
         }
 
-        nameText.setString(toSfString("Событие: ") + sf::String::fromUtf8(eventName.begin(), eventName.end()) + (currentField == 0 ? "_" : ""));
-        dateText.setString(toSfString("Дата (ДД.ММ): ") + sf::String::fromUtf8(eventDate.begin(), eventDate.end()) + (currentField == 1 ? "_" : ""));
-        timeText.setString(toSfString("Время (ЧЧ:ММ): ") + sf::String::fromUtf8(eventTime.begin(), eventTime.end()) + (currentField == 2 ? "_" : ""));
+        nameText.setString(toRus("Событие: ") + sf::String::fromUtf8(eventName.begin(), eventName.end()) + (currentField == 0 ? "_" : ""));
+        dateText.setString(toRus("Дата (ДД.ММ): ") + sf::String::fromUtf8(eventDate.begin(), eventDate.end()) + (currentField == 1 ? "_" : ""));
+        timeText.setString(toRus("Время (ЧЧ:ММ): ") + sf::String::fromUtf8(eventTime.begin(), eventTime.end()) + (currentField == 2 ? "_" : ""));
 
         nameText.setFillColor(currentField == 0 ? sf::Color::Green : sf::Color::White);
         dateText.setFillColor(currentField == 1 ? sf::Color::Green : sf::Color::White);
