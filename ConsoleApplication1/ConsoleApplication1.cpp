@@ -6,6 +6,7 @@
 
 void RunCalculator();
 void RunWordGame();
+void RunNotes();
 
 int main()
 {
@@ -78,7 +79,7 @@ int main()
                 if (showMenu)
                 {
                     float menuX = girlSprite.getPosition().x - 80.f;
-                    float menuY = girlSprite.getPosition().y + 50.f;
+                    float menuY = girlSprite.getPosition().y + 20.f;
                     float btnWidth = 150.f;
                     float btnHeight = 40.f;
 
@@ -87,7 +88,7 @@ int main()
                     {
                         showMenu = false;
                         RunCalculator();
-                          
+                        continue;
                     }
 
                     sf::FloatRect btnGameRect(menuX, menuY + 45.f, btnWidth, btnHeight);
@@ -95,15 +96,29 @@ int main()
                     {
                         showMenu = false;
                         RunWordGame();
+                        continue;
                     }
-                    sf::FloatRect btnCloseRect(menuX, menuY + 90.f, btnWidth, btnHeight);
-                    if (btnCloseRect.contains(clickPosF)) {
+
+                    sf::FloatRect btnNotesRect(menuX, menuY + 90.f, btnWidth, btnHeight);
+                    if (btnNotesRect.contains(clickPosF))
+                    {
                         showMenu = false;
+                        RunNotes();
+                        continue;
+                    }
+
+
+                    sf::FloatRect btnCloseRect(menuX, menuY + 135.f, btnWidth, btnHeight);
+                    if (btnCloseRect.contains(clickPosF)) 
+                    {
+                        showMenu = false;
+                        continue;
                     }
                 }
                 else
                 {
-                    if (girlSprite.getGlobalBounds().contains(clickPosF)) {
+                    if (girlSprite.getGlobalBounds().contains(clickPosF))
+                    {
                         showMenu = true;
                     }
                 }
@@ -133,7 +148,7 @@ int main()
         {
            
             float menuX = girlSprite.getPosition().x - 80.f;
-            float menuY = girlSprite.getPosition().y + 50.f;
+            float menuY = girlSprite.getPosition().y + 20.f;
 
             
             sf::RectangleShape btnCalc(sf::Vector2f(150.f, 40.f));
@@ -157,14 +172,24 @@ int main()
             window.draw(gameText);
 
            
+            sf::RectangleShape btnNotes(sf::Vector2f(150.f, 40.f));
+            btnNotes.setPosition(menuX, menuY + 90.f);
+            btnNotes.setFillColor(sf::Color(50, 50, 50, 255));
+            window.draw(btnNotes);
+
+            sf::Text notesText(L"Заметки", font, 18);
+            notesText.setFillColor(sf::Color::White);
+            notesText.setPosition(menuX + 15.f, menuY + 100.f);
+            window.draw(notesText);
+
             sf::RectangleShape btnClose(sf::Vector2f(150.f, 40.f));
-            btnClose.setPosition(menuX, menuY + 90.f);
+            btnClose.setPosition(menuX, menuY + 135.f);
             btnClose.setFillColor(sf::Color(50, 50, 50, 255));
             window.draw(btnClose);
 
             sf::Text closeText(L"Закрыть", font, 18);
             closeText.setFillColor(sf::Color::White);
-            closeText.setPosition(menuX + 15.f, menuY + 100.f);
+            closeText.setPosition(menuX + 15.f, menuY + 145.f);
             window.draw(closeText);
         }
 
