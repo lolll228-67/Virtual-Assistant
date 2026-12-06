@@ -26,6 +26,18 @@ void RunReminders()
     sf::Text dateText; dateText.setFont(font); dateText.setCharacterSize(18); dateText.setPosition(20.f, 110.f);
     sf::Text timeText; timeText.setFont(font); timeText.setCharacterSize(18); timeText.setPosition(20.f, 150.f);
 
+    std::string eventName = "";
+    std::string eventDate = "";
+    std::string eventTime = "";
+    int currentField = 0; 
+
+    sf::Text hintText;
+    hintText.setFont(font);
+    hintText.setString(toSfString("Введите данные. Enter - сменить поле / Сохранить"));
+    hintText.setCharacterSize(12);
+    hintText.setFillColor(sf::Color::Yellow);
+    hintText.setPosition(20.f, 260.f);
+
     while (reminderWindow.isOpen())
     {
         sf::Event event;
@@ -39,6 +51,7 @@ void RunReminders()
         reminderWindow.draw(nameText);
         reminderWindow.draw(dateText);
         reminderWindow.draw(timeText);
+        reminderWindow.draw(hintText);
         reminderWindow.display();
     }
 }
