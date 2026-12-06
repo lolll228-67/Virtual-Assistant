@@ -26,9 +26,9 @@ void RunReminders()
     sf::Text dateText; dateText.setFont(font); dateText.setCharacterSize(18); dateText.setPosition(20.f, 110.f);
     sf::Text timeText; timeText.setFont(font); timeText.setCharacterSize(18); timeText.setPosition(20.f, 150.f);
 
-    std::string eventName = "";
-    std::string eventDate = "";
-    std::string eventTime = "";
+    sf::String eventName = "";
+    sf::String eventDate = "";
+    sf::String eventTime = "";
     int currentField = 0; 
 
     sf::Text hintText;
@@ -49,9 +49,9 @@ void RunReminders()
             {
                 if (event.text.unicode == 8)
                 {
-                    if (currentField == 0 && !eventName.empty()) eventName.pop_back();
-                    else if (currentField == 1 && !eventDate.empty()) eventDate.pop_back();
-                    else if (currentField == 2 && !eventTime.empty()) eventTime.pop_back();
+                    if (currentField == 0 && eventName.getSize() > 0) eventName.erase(eventName.getSize() - 1, 1);
+                    else if (currentField == 1 && eventDate.getSize() > 0) eventDate.erase(eventDate.getSize() - 1, 1);
+                    else if (currentField == 2 && eventTime.getSize() > 0) eventTime.erase(eventTime.getSize() - 1, 1);
                 }
                 else if (event.text.unicode == 13)
                 {
@@ -64,24 +64,28 @@ void RunReminders()
                         std::ofstream outFile("reminders.txt", std::ios::app);
                         if (outFile.is_open())
                         {
-                            outFile << eventName << " " << eventDate << " " << eventTime << "\n";
+                            std::string nameStr = eventName;
+                            std::string dateStr = eventDate;
+                            std::string timeStr = eventTime;
+                            outFile << nameStr << " " << dateStr << " " << timeStr << "\n";
                             outFile.close();
                             reminderWindow.close();
+
                         }
                     }
                 }
                 else if (event.text.unicode >= 32 && event.text.unicode != 127)
                 {
-                    if (currentField == 0) eventName += static_cast<char>(event.text.unicode);
-                    else if (currentField == 1) eventDate += static_cast<char>(event.text.unicode);
-                    else if (currentField == 2) eventTime += static_cast<char>(event.text.unicode);
+                    if (currentField == 0) eventName += event.text.unicode;
+                    else if (currentField == 1) eventDate += event.text.unicode;
+                    else if (currentField == 2) eventTime += event.text.unicode;
                 }
             }
         }
 
-        nameText.setString(toRus("Событие: ") + sf::String::fromUtf8(eventName.begin(), eventName.end()) + (currentField == 0 ? "_" : ""));
-        dateText.setString(toRus("Дата (ДД.ММ): ") + sf::String::fromUtf8(eventDate.begin(), eventDate.end()) + (currentField == 1 ? "_" : ""));
-        timeText.setString(toRus("Время (ЧЧ:ММ): ") + sf::String::fromUtf8(eventTime.begin(), eventTime.end()) + (currentField == 2 ? "_" : ""));
+        nameText.setString(toRus("Событие: ") + eventName + (currentField == 0 ? "_" : ""));
+        dateText.setString(toRus("Дата (ДД.ММ): ") + eventDate + (currentField == 1 ? "_" : ""));
+        timeText.setString(toRus("Время (ЧЧ:ММ): ") + eventTime + (currentField == 2 ? "_" : ""));
 
         nameText.setFillColor(currentField == 0 ? sf::Color::Green : sf::Color::White);
         dateText.setFillColor(currentField == 1 ? sf::Color::Green : sf::Color::White);
