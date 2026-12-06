@@ -3,8 +3,14 @@
 #include <fstream>
 #include <string>
 
+sf::String toSfString(const std::string& str)
+{
+    return sf::String::fromUtf8(str.begin(), str.end());
+}
+
 void RunNotes()
 {
+    setlocale(LC_ALL, "Russian");
     sf::RenderWindow noteWindow(sf::VideoMode(400, 300), "Notes");
     sf::Font font;
     font.loadFromFile("arial.ttf");
@@ -21,16 +27,30 @@ void RunNotes()
     bool isSaved = false;
 
     std::ifstream file("note.txt");
-    if (file.is_open()) 
+    if (file.is_open())
     {
         std::getline(file, savedText);
         inputText = savedText;
         file.close();
     }
-    sf::Text hintText("Нажмите Enter, чтобы сохранить", font, 14);
+
+    sf::Text hintText;
+    hintText.setFont(font);
+    hintText.setCharacterSize(14);
     hintText.setFillColor(sf::Color::Yellow);
     hintText.setPosition(20.f, 250.f);
+    hintText.setString(toSfString("Нажмите Enter, чтобы сохранить"));
 
+    sf::RectangleShape doneButton(sf::Vector2f(150.f, 40.f));
+    doneButton.setPosition(200.f, 240.f);
+    doneButton.setFillColor(sf::Color(30, 150, 120));
+
+    sf::Text doneText;
+    doneText.setFont(font);
+    doneText.setCharacterSize(18);
+    doneText.setFillColor(sf::Color::White);
+    doneText.setPosition(210.f, 250.f);
+    doneText.setString(toSfString("Выполнено!"));
 
     while (noteWindow.isOpen())
     {
@@ -39,43 +59,56 @@ void RunNotes()
         {
             if (event.type == sf::Event::Closed)
                 noteWindow.close();
-        }
-        if (event.type == sf::Event::TextEntered)
-        {
-            if (event.text.unicode == 8)
+
+            if (event.type == sf::Event::TextEntered)
             {
-                if (!inputText.empty()) inputText.pop_back();
-            }
-            else if (event.text.unicode == 13) 
-            {
-                std::ofstream outFile("note.txt");
-                if (outFile.is_open())
+                if (event.text.unicode == 8)
                 {
-                    outFile << inputText;
-                    outFile.close();
-                    isSaved = true;
+                    if (!inputText.empty()) inputText.pop_back();
+                }
+                else if (event.text.unicode == 13)
+                {
+                    std::ofstream outFile("note.txt");
+                    if (outFile.is_open())
+                    {
+                        outFile << inputText;
+                        outFile.close();
+                        isSaved = true;
+                    }
+                }
+                else if (event.text.unicode < 128)
+                {
+                    inputText += static_cast<char>(event.text.unicode);
+                    isSaved = false;
                 }
             }
 
-            else if (event.text.unicode < 128)
+            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
             {
-                inputText += static_cast<char>(event.text.unicode);
+                sf::Vector2i mousePos = sf::Mouse::getPosition(noteWindow);
+                if (doneButton.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
+                {
+                    noteWindow.close();
+                }
             }
         }
 
         noteText.setString(inputText);
+
         if (isSaved) {
-            hintText.setString("Сохранено!");
+            hintText.setString(toSfString("Сохранено!"));
             hintText.setFillColor(sf::Color::Green);
         }
         else {
-            hintText.setString("Нажмите Enter, чтобы сохранить");
+            hintText.setString(toSfString("Нажмите Enter, чтобы сохранить"));
             hintText.setFillColor(sf::Color::Yellow);
         }
+
         noteWindow.clear(sf::Color(40, 40, 40));
         noteWindow.draw(noteText);
         noteWindow.draw(hintText);
+        noteWindow.draw(doneButton);
+        noteWindow.draw(doneText);
         noteWindow.display();
     }
-
 }
