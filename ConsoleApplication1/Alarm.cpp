@@ -55,7 +55,20 @@ void RunReminders()
                 }
                 else if (event.text.unicode == 13)
                 {
-                    if (currentField < 2) currentField++;
+                    if (currentField < 2) 
+                    {
+                        currentField++;
+                    }
+                    else 
+                    {
+                        std::ofstream outFile("reminders.txt", std::ios::app);
+                        if (outFile.is_open())
+                        {
+                            outFile << eventName << " " << eventDate << " " << eventTime << "\n";
+                            outFile.close();
+                            reminderWindow.close();
+                        }
+                    }
                 }
                 else if (event.text.unicode >= 32 && event.text.unicode != 127)
                 {
