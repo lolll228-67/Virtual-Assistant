@@ -45,6 +45,25 @@ void RunReminders()
         {
             if (event.type == sf::Event::Closed)
                 reminderWindow.close();
+            if (event.type == sf::Event::TextEntered)
+            {
+                if (event.text.unicode == 8)
+                {
+                    if (currentField == 0 && !eventName.empty()) eventName.pop_back();
+                    else if (currentField == 1 && !eventDate.empty()) eventDate.pop_back();
+                    else if (currentField == 2 && !eventTime.empty()) eventTime.pop_back();
+                }
+                else if (event.text.unicode == 13)
+                {
+                    if (currentField < 2) currentField++;
+                }
+                else if (event.text.unicode >= 32 && event.text.unicode != 127)
+                {
+                    if (currentField == 0) eventName += static_cast<char>(event.text.unicode);
+                    else if (currentField == 1) eventDate += static_cast<char>(event.text.unicode);
+                    else if (currentField == 2) eventTime += static_cast<char>(event.text.unicode);
+                }
+            }
         }
         reminderWindow.clear(sf::Color(40, 40, 40));
         reminderWindow.draw(titleText);
