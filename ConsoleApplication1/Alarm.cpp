@@ -65,6 +65,15 @@ void RunReminders()
                 }
             }
         }
+
+        nameText.setString(toSfString("Событие: ") + sf::String::fromUtf8(eventName.begin(), eventName.end()) + (currentField == 0 ? "_" : ""));
+        dateText.setString(toSfString("Дата (ДД.ММ): ") + sf::String::fromUtf8(eventDate.begin(), eventDate.end()) + (currentField == 1 ? "_" : ""));
+        timeText.setString(toSfString("Время (ЧЧ:ММ): ") + sf::String::fromUtf8(eventTime.begin(), eventTime.end()) + (currentField == 2 ? "_" : ""));
+
+        nameText.setFillColor(currentField == 0 ? sf::Color::Green : sf::Color::White);
+        dateText.setFillColor(currentField == 1 ? sf::Color::Green : sf::Color::White);
+        timeText.setFillColor(currentField == 2 ? sf::Color::Green : sf::Color::White);
+
         reminderWindow.clear(sf::Color(40, 40, 40));
         reminderWindow.draw(titleText);
         reminderWindow.draw(nameText);
