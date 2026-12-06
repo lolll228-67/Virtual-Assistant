@@ -17,6 +17,20 @@ void RunNotes()
     noteText.setFillColor(sf::Color::White);
     noteText.setPosition(20.f, 20.f);
 
+    std::string savedText = "";
+    bool isSaved = false;
+
+    std::ifstream file("note.txt");
+    if (file.is_open()) 
+    {
+        std::getline(file, savedText);
+        inputText = savedText;
+        file.close();
+    }
+    sf::Text hintText("Нажмите Enter, чтобы сохранить", font, 14);
+    hintText.setFillColor(sf::Color::Yellow);
+    hintText.setPosition(20.f, 250.f);
+
 
     while (noteWindow.isOpen())
     {
@@ -32,6 +46,17 @@ void RunNotes()
             {
                 if (!inputText.empty()) inputText.pop_back();
             }
+            else if (event.text.unicode == 13) 
+            {
+                std::ofstream outFile("note.txt");
+                if (outFile.is_open())
+                {
+                    outFile << inputText;
+                    outFile.close();
+                    isSaved = true;
+                }
+            }
+
             else if (event.text.unicode < 128)
             {
                 inputText += static_cast<char>(event.text.unicode);
@@ -39,8 +64,17 @@ void RunNotes()
         }
 
         noteText.setString(inputText);
+        if (isSaved) {
+            hintText.setString("Сохранено!");
+            hintText.setFillColor(sf::Color::Green);
+        }
+        else {
+            hintText.setString("Нажмите Enter, чтобы сохранить");
+            hintText.setFillColor(sf::Color::Yellow);
+        }
         noteWindow.clear(sf::Color(40, 40, 40));
         noteWindow.draw(noteText);
+        noteWindow.draw(hintText);
         noteWindow.display();
     }
 
