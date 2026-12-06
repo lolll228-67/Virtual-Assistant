@@ -10,12 +10,14 @@ sf::String toSfString(const std::string& str)
 
 void RunNotes()
 {
-    setlocale(LC_ALL, "Russian");
     sf::RenderWindow noteWindow(sf::VideoMode(400, 300), "Notes");
     sf::Font font;
-    font.loadFromFile("arial.ttf");
+    if (!font.loadFromFile("arial.ttf")) 
+    {
+        std::cout << "Ошибка: шрифт arial.ttf не найден!" << std::endl;
+    }
 
-    std::string inputText = "";
+    sf::String inputText = "";
 
     sf::Text noteText;
     noteText.setFont(font);
@@ -23,14 +25,14 @@ void RunNotes()
     noteText.setFillColor(sf::Color::White);
     noteText.setPosition(20.f, 20.f);
 
-    std::string savedText = "";
     bool isSaved = false;
 
-    std::ifstream file("note.txt");
+    std::ifstream file("note.txt", std::ios::binary);
     if (file.is_open())
     {
-        std::getline(file, savedText);
-        inputText = savedText;
+        std::string line;
+        std::getline(file, line);
+        inputText = sf::String::fromUtf8(line.begin(), line.end());
         file.close();
     }
 
@@ -59,26 +61,57 @@ void RunNotes()
         {
             if (event.type == sf::Event::Closed)
                 noteWindow.close();
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+                noteWindow.close();
 
             if (event.type == sf::Event::TextEntered)
             {
                 if (event.text.unicode == 8)
                 {
-                    if (!inputText.empty()) inputText.pop_back();
+                    if (inputText.getSize() > 0)
+                    {
+                        inputText.erase(inputText.getSize() - 1, 1);
+                    }
                 }
                 else if (event.text.unicode == 13)
                 {
-                    std::ofstream outFile("note.txt");
+                    std::ofstream outFile("note.txt", std::ios::binary);
                     if (outFile.is_open())
                     {
-                        outFile << inputText;
+                        for (std::size_t i = 0; i < inputText.getSize(); ++i)
+                        {
+                            sf::Uint32 unicodeChar = inputText[i];
+
+                            if (unicodeChar < 0x80)
+                            {
+                                outFile << static_cast<char>(unicodeChar);
+                            }
+                            else if (unicodeChar < 0x800) 
+                            {
+                                outFile << static_cast<char>(0xC0 | (unicodeChar >> 6));
+                                outFile << static_cast<char>(0x80 | (unicodeChar & 0x3F));
+                            }
+                            else if (unicodeChar < 0x10000)
+                            {
+                                outFile << static_cast<char>(0xE0 | (unicodeChar >> 12));
+                                outFile << static_cast<char>(0x80 | ((unicodeChar >> 6) & 0x3F));
+                                outFile << static_cast<char>(0x80 | (unicodeChar & 0x3F));
+                            }
+                            else 
+                            {
+                                outFile << static_cast<char>(0xF0 | (unicodeChar >> 18));
+                                outFile << static_cast<char>(0x80 | ((unicodeChar >> 12) & 0x3F));
+                                outFile << static_cast<char>(0x80 | ((unicodeChar >> 6) & 0x3F));
+                                outFile << static_cast<char>(0x80 | (unicodeChar & 0x3F));
+                            }
+                        }
                         outFile.close();
                         isSaved = true;
                     }
                 }
-                else if (event.text.unicode < 128)
+                else if (event.text.unicode >= 32 && event.text.unicode != 127)
                 {
-                    inputText += static_cast<char>(event.text.unicode);
+                    inputText += event.text.unicode;
                     isSaved = false;
                 }
             }
@@ -95,11 +128,13 @@ void RunNotes()
 
         noteText.setString(inputText);
 
-        if (isSaved) {
+        if (isSaved)
+        {
             hintText.setString(toSfString("Сохранено!"));
             hintText.setFillColor(sf::Color::Green);
         }
-        else {
+        else
+        {
             hintText.setString(toSfString("Нажмите Enter, чтобы сохранить"));
             hintText.setFillColor(sf::Color::Yellow);
         }
@@ -112,3 +147,6 @@ void RunNotes()
         noteWindow.display();
     }
 }
+
+
+
