@@ -15,6 +15,12 @@ void RunReminders()
     sf::RenderWindow reminderWindow(sf::VideoMode(400, 300), "Reminders");
     sf::Font font;
     font.loadFromFile("arial.ttf");
+    sf::Text titleText;
+    titleText.setFont(font);
+    titleText.setString(toSfString("Новое напоминание"));
+    titleText.setCharacterSize(24);
+    titleText.setFillColor(sf::Color::White);
+    titleText.setPosition(20.f, 20.f);
 
 
     while (reminderWindow.isOpen())
@@ -26,6 +32,7 @@ void RunReminders()
                 reminderWindow.close();
         }
         reminderWindow.clear(sf::Color(40, 40, 40));
+        reminderWindow.draw(titleText);
         reminderWindow.display();
     }
 }
