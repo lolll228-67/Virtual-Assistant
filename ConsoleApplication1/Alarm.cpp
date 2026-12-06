@@ -4,9 +4,18 @@
 #include <string>
 #include <ctime>
 
+sf::String toSfString(const std::string& str)
+{
+    return sf::String::fromUtf8(str.begin(), str.end());
+}
+
+
 void RunReminders()
 {
     sf::RenderWindow reminderWindow(sf::VideoMode(400, 300), "Reminders");
+    sf::Font font;
+    font.loadFromFile("arial.ttf");
+
 
     while (reminderWindow.isOpen())
     {
