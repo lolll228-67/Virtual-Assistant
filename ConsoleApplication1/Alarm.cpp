@@ -22,6 +22,9 @@ void RunReminders()
     titleText.setFillColor(sf::Color::White);
     titleText.setPosition(20.f, 20.f);
 
+    sf::Text nameText; nameText.setFont(font); nameText.setCharacterSize(18); nameText.setPosition(20.f, 70.f);
+    sf::Text dateText; dateText.setFont(font); dateText.setCharacterSize(18); dateText.setPosition(20.f, 110.f);
+    sf::Text timeText; timeText.setFont(font); timeText.setCharacterSize(18); timeText.setPosition(20.f, 150.f);
 
     while (reminderWindow.isOpen())
     {
@@ -33,6 +36,9 @@ void RunReminders()
         }
         reminderWindow.clear(sf::Color(40, 40, 40));
         reminderWindow.draw(titleText);
+        reminderWindow.draw(nameText);
+        reminderWindow.draw(dateText);
+        reminderWindow.draw(timeText);
         reminderWindow.display();
     }
 }
