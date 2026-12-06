@@ -121,6 +121,8 @@ void RunNotes()
                 sf::Vector2i mousePos = sf::Mouse::getPosition(noteWindow);
                 if (doneButton.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
                 {
+                    std::ofstream clearFile("note.txt", std::ios::trunc);
+                    clearFile.close();
                     noteWindow.close();
                 }
             }
