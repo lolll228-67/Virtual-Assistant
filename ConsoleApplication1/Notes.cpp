@@ -9,6 +9,15 @@ void RunNotes()
     sf::Font font;
     font.loadFromFile("arial.ttf");
 
+    std::string inputText = "";
+
+    sf::Text noteText;
+    noteText.setFont(font);
+    noteText.setCharacterSize(20);
+    noteText.setFillColor(sf::Color::White);
+    noteText.setPosition(20.f, 20.f);
+
+
     while (noteWindow.isOpen())
     {
         sf::Event event;
@@ -17,7 +26,22 @@ void RunNotes()
             if (event.type == sf::Event::Closed)
                 noteWindow.close();
         }
+        if (event.type == sf::Event::TextEntered)
+        {
+            if (event.text.unicode == 8)
+            {
+                if (!inputText.empty()) inputText.pop_back();
+            }
+            else if (event.text.unicode < 128)
+            {
+                inputText += static_cast<char>(event.text.unicode);
+            }
+        }
+
+        noteText.setString(inputText);
         noteWindow.clear(sf::Color(40, 40, 40));
+        noteWindow.draw(noteText);
         noteWindow.display();
     }
+
 }
