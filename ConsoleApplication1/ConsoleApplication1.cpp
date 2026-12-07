@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <Windows.h>
 #include <iostream>
+#include "Dialogue.h"
 
 void RunCalculator();
 void RunWordGame();
@@ -55,6 +56,30 @@ int main()
 
     sf::Clock clickTimer;
 
+    sf::RectangleShape bubbleBody(sf::Vector2f(300.f, 80.f));
+    bubbleBody.setFillColor(sf::Color::White);
+    bubbleBody.setPosition(100.f, 50.f);
+    bubbleBody.setOutlineThickness(2.f);
+    bubbleBody.setOutlineColor(sf::Color::Black);
+
+    sf::ConvexShape bubbleTail;
+    bubbleTail.setPointCount(3);
+    bubbleTail.setPoint(0, sf::Vector2f(0.f, 0.f));
+    bubbleTail.setPoint(1, sf::Vector2f(30.f, 0.f));
+    bubbleTail.setPoint(2, sf::Vector2f(10.f, 25.f));
+    bubbleTail.setFillColor(sf::Color::White);
+    bubbleTail.setOutlineThickness(2.f);
+    bubbleTail.setOutlineColor(sf::Color::Black);
+    bubbleTail.setPosition(235.f, 130.f);
+
+    sf::Text bubbleText;
+    bubbleText.setFont(font);
+    bubbleText.setCharacterSize(16);
+    bubbleText.setFillColor(sf::Color::Black);
+    bubbleText.setPosition(115.f, 70.f);
+
+    ShowDialogue(L"Здравствуй, я виртуальный ассистент!");
+   
     while (window.isOpen())
     {
         sf::Event event;
@@ -70,6 +95,12 @@ int main()
 
         if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
         {
+            if (IsDialogueVisible())
+            {
+                HideDialogue();
+                continue;
+            }
+
             if (clickTimer.getElapsedTime().asMilliseconds() > 200)
             {
                 clickTimer.restart();
@@ -214,6 +245,15 @@ int main()
             closeText.setPosition(menuX + 15.f, menuY + 190.f);
             window.draw(closeText);
         }
+
+        if (IsDialogueVisible()) 
+        {
+            bubbleText.setString(GetDialogueText());
+            window.draw(bubbleTail);
+            window.draw(bubbleBody);
+            window.draw(bubbleText);
+        }
+
 
         window.display();
     }

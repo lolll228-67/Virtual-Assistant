@@ -147,11 +147,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Dialogue.cpp" />
     <ClCompile Include="Reminders.cpp" />
     <ClCompile Include="Calculator.cpp" />
     <ClCompile Include="ConsoleApplication1.cpp" />
     <ClCompile Include="Notes.cpp" />
     <ClCompile Include="WordGame.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Dialogue.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
