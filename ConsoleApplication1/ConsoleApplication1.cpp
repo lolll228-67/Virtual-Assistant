@@ -56,9 +56,9 @@ int main()
 
     sf::Clock clickTimer;
 
-    sf::RectangleShape bubbleBody(sf::Vector2f(300.f, 80.f));
+    sf::RectangleShape bubbleBody(sf::Vector2f(360.f, 60.f));
     bubbleBody.setFillColor(sf::Color::White);
-    bubbleBody.setPosition(100.f, 50.f);
+    bubbleBody.setPosition(70.f, 60.f);
     bubbleBody.setOutlineThickness(2.f);
     bubbleBody.setOutlineColor(sf::Color::Black);
 
@@ -70,13 +70,13 @@ int main()
     bubbleTail.setFillColor(sf::Color::White);
     bubbleTail.setOutlineThickness(2.f);
     bubbleTail.setOutlineColor(sf::Color::Black);
-    bubbleTail.setPosition(235.f, 130.f);
+    bubbleTail.setPosition(320.f, 120.f);
 
     sf::Text bubbleText;
     bubbleText.setFont(font);
     bubbleText.setCharacterSize(16);
     bubbleText.setFillColor(sf::Color::Black);
-    bubbleText.setPosition(115.f, 70.f);
+    bubbleText.setPosition(85.f, 80.f);
 
     ShowDialogue(L"Здравствуй, я виртуальный ассистент!");
    
@@ -97,8 +97,12 @@ int main()
         {
             if (IsDialogueVisible())
             {
-                HideDialogue();
-                continue;
+                if
+                    (clickTimer.getElapsedTime().asMilliseconds() > 200)
+                {
+                    HideDialogue();
+                }
+              
             }
 
             if (clickTimer.getElapsedTime().asMilliseconds() > 200)
@@ -160,6 +164,7 @@ int main()
                     if (girlSprite.getGlobalBounds().contains(clickPosF))
                     {
                         showMenu = true;
+                        ShowDialogue(L"Что ты хочешь сделать?");
                     }
                 }
             }

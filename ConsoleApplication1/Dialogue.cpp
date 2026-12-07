@@ -2,11 +2,13 @@
 
 sf::String dialogueText = "";
 bool isDialogueVisible = false;
+sf::Clock dialogueClock;
 
 void ShowDialogue(const sf::String& text)
 {
 	dialogueText = text;
 	isDialogueVisible = true;
+	dialogueClock.restart();
 }
 bool IsDialogueVisible()
 {
