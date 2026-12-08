@@ -122,7 +122,19 @@ int main()
                     sf::FloatRect btnCalcRect(menuX, menuY, btnWidth, btnHeight);
                     if (btnCalcRect.contains(clickPosF))
                     {
-                        showMenu = false;
+                        HideDialogue();
+                        ShowDialogue(L"Что ты хочешь посчитать?");
+                        window.clear(sf::Color(255, 0, 255, 255));
+                        window.draw(girlSprite);
+                        if (IsDialogueVisible())
+                        {
+                            bubbleText.setString(GetDialogueText());
+                            window.draw(bubbleTail);
+                            window.draw(bubbleBody);
+                            window.draw(bubbleText);
+                        }
+                        window.display();
+                        sf::sleep(sf::seconds(1.0f));
                         RunCalculator();
                         continue;
                     }
