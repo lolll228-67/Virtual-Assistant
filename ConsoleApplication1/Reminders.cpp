@@ -3,6 +3,9 @@
 #include <fstream>
 #include <string>
 #include <ctime>
+#include "Dialogue.h"
+
+
 
 sf::String toRus(const std::string& str)
 {
@@ -15,6 +18,7 @@ void RunReminders()
     sf::RenderWindow reminderWindow(sf::VideoMode(400, 300), "Reminders");
     sf::Font font;
     font.loadFromFile("arial.ttf");
+
     sf::Text titleText;
     titleText.setFont(font);
     titleText.setString(toRus("Новое напоминание"));
@@ -30,6 +34,8 @@ void RunReminders()
     sf::String eventDate = "";
     sf::String eventTime = "";
     int currentField = 0; 
+
+    bool isSavedReminder = false;
 
     sf::Text hintText;
     hintText.setFont(font);
@@ -69,6 +75,7 @@ void RunReminders()
                             std::string timeStr = eventTime;
                             outFile << nameStr << " " << dateStr << " " << timeStr << "\n";
                             outFile.close();
+                            isSavedReminder = true;
                             reminderWindow.close();
 
                         }
@@ -98,6 +105,10 @@ void RunReminders()
         reminderWindow.draw(timeText);
         reminderWindow.draw(hintText);
         reminderWindow.display();
+    }
+    if (isSavedReminder)
+    {
+        ShowDialogue(toRus("Я запомнила!"));
     }
 }
 
