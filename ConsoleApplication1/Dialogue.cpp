@@ -3,6 +3,7 @@
 sf::String dialogueText = "";
 bool isDialogueVisible = false;
 sf::Clock dialogueClock;
+int currentEmotion = 0;
 
 void ShowDialogue(const sf::String& text)
 {
@@ -25,7 +26,6 @@ sf::String GetDialogueText()
 	return dialogueText;
 }
 
-int currentEmotion = 0; 
 int GetEmotion() 
 {
 	return currentEmotion;

@@ -162,15 +162,13 @@ while (gameWindow.isOpen())
                         if (i == correctAnswerIndex) 
                         {
                             answerButtons[i].setFillColor(sf::Color::Green);
-                            ShowDialogue(L"Неплохо");
-                            SetEmotion(2);
+                            
                         }
                         else 
                         {
                             answerButtons[i].setFillColor(sf::Color::Red);
                             answerButtons[correctAnswerIndex].setFillColor(sf::Color::Green);
-                            ShowDialogue(L"Попробуй еще раз");
-                            SetEmotion(3);
+                            
                         }
                     }
                 }

@@ -110,6 +110,7 @@ int main()
                     (clickTimer.getElapsedTime().asMilliseconds() > 200)
                 {
                     HideDialogue();
+                    SetEmotion(1);
                 }
               
             }
@@ -191,7 +192,6 @@ int main()
             }
         }
         int emotion = GetEmotion();
-        emotion = 1;
         sf::Vector2i mousePos = sf::Mouse::getPosition(window);
         bool nowHovered = girlSprite.getGlobalBounds().contains(
             static_cast<float>(mousePos.x),

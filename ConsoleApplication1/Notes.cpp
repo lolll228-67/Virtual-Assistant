@@ -2,7 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-
+#include "Dialogue.h"
 sf::String toSfString(const std::string& str)
 {
     return sf::String::fromUtf8(str.begin(), str.end());
@@ -26,6 +26,8 @@ void RunNotes()
     noteText.setPosition(20.f, 20.f);
 
     bool isSaved = false;
+
+    int action = 0;
 
     std::ifstream file("note.txt", std::ios::binary);
     if (file.is_open())
@@ -107,6 +109,7 @@ void RunNotes()
                         }
                         outFile.close();
                         isSaved = true;
+                        action = 1;
                     }
                 }
                 else if (event.text.unicode >= 32 && event.text.unicode != 127)
@@ -123,6 +126,7 @@ void RunNotes()
                 {
                     std::ofstream clearFile("note.txt", std::ios::trunc);
                     clearFile.close();
+                    action = 2;
                     noteWindow.close();
                 }
             }
@@ -147,6 +151,15 @@ void RunNotes()
         noteWindow.draw(doneButton);
         noteWindow.draw(doneText);
         noteWindow.display();
+    }
+
+    if (action == 1)
+    {
+        ShowDialogue(toSfString("Заметка сохранена!"));
+    }
+    else if (action == 2)
+    {
+        ShowDialogue(toSfString("Молодец!"));
     }
 }
 
