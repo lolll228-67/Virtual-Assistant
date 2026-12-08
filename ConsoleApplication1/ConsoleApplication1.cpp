@@ -1,9 +1,9 @@
-﻿// ConsoleApplication1.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
-//
-#include <SFML/Graphics.hpp>
+﻿#include <SFML/Graphics.hpp>
 #include <Windows.h>
 #include <iostream>
 #include "Dialogue.h"
+#include <fstream>
+#include <ctime>
 
 void RunCalculator();
 void RunWordGame();
@@ -205,6 +205,38 @@ int main()
         else
         {
             girlSprite.setTexture(texOpen[emotion]);
+        }
+
+        static sf::Clock reminderCheckTimer;
+        if (reminderCheckTimer.getElapsedTime().asSeconds() > 60.0f);
+        {
+            reminderCheckTimer.restart();
+
+            std::ifstream remFile("reminders.txt");
+            if (remFile.is_open()) {
+                std::string name, date, remTime;
+                while (remFile >> name >> date >> remTime)
+                {
+                    time_t now = time(0);
+                    struct tm tstruct;
+                    char buf[80];
+                   localtime_s(&tstruct, &now);
+
+                    strftime(buf, sizeof(buf), "%d.%m", &tstruct);
+                    std::string currentDate = buf;
+                    strftime(buf, sizeof(buf), "%H:%M", &tstruct);
+                    std::string currentTime = buf;
+
+                    if (date == currentDate) 
+                    {
+                        if (remTime == currentTime) 
+                        {
+                            ShowDialogue(L"Напоминаю: " + sf::String::fromUtf8(name.begin(), name.end()) + L"!");
+                        }
+                    }
+                }
+                remFile.close();
+            }
         }
 
         window.clear(sf::Color(255, 0, 255, 255));
