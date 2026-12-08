@@ -7,6 +7,7 @@
 #include <ctime>
 #include <algorithm>
 #include <random>
+#include "Dialogue.h"
 
 struct WordPair
 {
@@ -154,15 +155,22 @@ while (gameWindow.isOpen())
 
             if (!answered) {
                 for (int i = 0; i < 3; i++) {
-                    if (answerButtons[i].getGlobalBounds().contains(mousePosF)) {
+                    if (answerButtons[i].getGlobalBounds().contains(mousePosF)) 
+                    {
                         answered = true;
 
-                        if (i == correctAnswerIndex) {
+                        if (i == correctAnswerIndex) 
+                        {
                             answerButtons[i].setFillColor(sf::Color::Green);
+                            ShowDialogue(L"Неплохо");
+                            SetEmotion(2);
                         }
-                        else {
+                        else 
+                        {
                             answerButtons[i].setFillColor(sf::Color::Red);
                             answerButtons[correctAnswerIndex].setFillColor(sf::Color::Green);
+                            ShowDialogue(L"Попробуй еще раз");
+                            SetEmotion(3);
                         }
                     }
                 }

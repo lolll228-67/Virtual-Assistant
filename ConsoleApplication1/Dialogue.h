@@ -6,3 +6,6 @@ void ShowDialogue(const sf::String& text);
 bool IsDialogueVisible();
 void HideDialogue();
 sf::String GetDialogueText();
+
+int GetEmotion();
+void SetEmotion(int emotion);

@@ -29,23 +29,30 @@ int main()
         int posY = workArea.bottom - static_cast<int>(height);
         SetWindowPos(hwnd, HWND_TOPMOST, posX, posY, static_cast<int>(width), static_cast<int>(height), SWP_SHOWWINDOW);
     }
-    sf::Texture textureOpen, textureClosed;
-    if (!textureOpen.loadFromFile("girl_open.png"))
-    {
-        std::cout << "ОШИБКА: Не удалось загрузить girl_open.png!\n";
-        return -1;
-    }
+    sf::Texture texOpen[5];
+    sf::Texture texClosed[5];
 
-    if (!textureClosed.loadFromFile("girl_closed.png"))
-    {
-        std::cout << "ОШИБКА: Не удалось загрузить girl_closed.png!\n";
-        return -1;
-    }
-    sf::Sprite girlSprite(textureOpen);
-    girlSprite.setScale(0.2f, 0.2f);
-    girlSprite.setPosition(150.f, 150.f);
+    texOpen[0].loadFromFile("girl_open_1.png");
+    texClosed[0].loadFromFile("girl_closed_1.png");
+
+    texOpen[1].loadFromFile("girl_open_2.png");
+    texClosed[1].loadFromFile("girl_closed_2.png");
+
+    texOpen[2].loadFromFile("girl_open_3.png");
+    texClosed[2].loadFromFile("girl_closed_3.png");
+
+    texOpen[3].loadFromFile("girl_open_4.png");
+    texClosed[3].loadFromFile("girl_closed_4.png");
+
+    texOpen[4].loadFromFile("girl_open_5.png");
+    texClosed[4].loadFromFile("girl_closed_5.png");
+
+    sf::Sprite girlSprite(texOpen[0]);
+    girlSprite.setScale(0.3f, 0.3f);
+    girlSprite.setPosition(30.f,30.f);
 
     bool showMenu = false;
+    sf::Vector2f menuPos;
     sf::Font font;
     if (!font.loadFromFile("arial.ttf"))
     {
@@ -56,9 +63,9 @@ int main()
 
     sf::Clock clickTimer;
 
-    sf::RectangleShape bubbleBody(sf::Vector2f(360.f, 60.f));
+    sf::RectangleShape bubbleBody(sf::Vector2f(360.f, 70.f));
     bubbleBody.setFillColor(sf::Color::White);
-    bubbleBody.setPosition(70.f, 60.f);
+    bubbleBody.setPosition(20.f, 20.f);
     bubbleBody.setOutlineThickness(2.f);
     bubbleBody.setOutlineColor(sf::Color::Black);
 
@@ -70,13 +77,15 @@ int main()
     bubbleTail.setFillColor(sf::Color::White);
     bubbleTail.setOutlineThickness(2.f);
     bubbleTail.setOutlineColor(sf::Color::Black);
-    bubbleTail.setPosition(320.f, 120.f);
+    bubbleTail.setPosition(280.f, 90.f);
+
 
     sf::Text bubbleText;
     bubbleText.setFont(font);
     bubbleText.setCharacterSize(16);
     bubbleText.setFillColor(sf::Color::Black);
-    bubbleText.setPosition(85.f, 80.f);
+    bubbleText.setPosition(35.f, 40.f);
+
 
     ShowDialogue(L"Здравствуй, я виртуальный ассистент!");
    
@@ -114,8 +123,8 @@ int main()
 
                 if (showMenu)
                 {
-                    float menuX = girlSprite.getPosition().x - 80.f;
-                    float menuY = girlSprite.getPosition().y - 40.f;
+                    float menuX = menuPos.x + 20.f;
+                    float menuY = menuPos.y;
                     float btnWidth = 150.f;
                     float btnHeight = 40.f;
 
@@ -181,30 +190,29 @@ int main()
                 }
             }
         }
+        int emotion = GetEmotion();
+        emotion = 1;
         sf::Vector2i mousePos = sf::Mouse::getPosition(window);
-        bool nowHovered = girlSprite.getGlobalBounds().contains
-        (
+        bool nowHovered = girlSprite.getGlobalBounds().contains(
             static_cast<float>(mousePos.x),
             static_cast<float>(mousePos.y)
         );
-        if (nowHovered && !isHovered)
+
+        if (nowHovered) 
         {
-            isHovered = true;
-            girlSprite.setTexture(textureClosed);
+            girlSprite.setTexture(texClosed[emotion]);
         }
         else
-         if (!nowHovered && isHovered)
-            {
-                isHovered = false;
-                girlSprite.setTexture(textureOpen);
-            }
-        
+        {
+            girlSprite.setTexture(texOpen[emotion]);
+        }
+
         window.clear(sf::Color(255, 0, 255, 255));
         window.draw(girlSprite);
         if (showMenu)
         {
-            float menuX = girlSprite.getPosition().x - 80.f;
-            float menuY = girlSprite.getPosition().y - 40.f;
+            float menuX = menuPos.x + 20.f;
+            float menuY = menuPos.y;
 
             
             sf::RectangleShape btnCalc(sf::Vector2f(150.f, 40.f));

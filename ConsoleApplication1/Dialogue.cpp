@@ -24,8 +24,17 @@ sf::String GetDialogueText()
 {
 	return dialogueText;
 }
-	
-	
+
+int currentEmotion = 0; 
+int GetEmotion() 
+{
+	return currentEmotion;
+}
+
+void SetEmotion(int emotion) 
+{
+	currentEmotion = emotion;
+}
 		
 		
 
