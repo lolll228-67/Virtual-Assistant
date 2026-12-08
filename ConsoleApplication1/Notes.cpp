@@ -110,6 +110,7 @@ void RunNotes()
                         outFile.close();
                         isSaved = true;
                         action = 1;
+                        SetEmotion(3);
                     }
                 }
                 else if (event.text.unicode >= 32 && event.text.unicode != 127)
@@ -127,6 +128,7 @@ void RunNotes()
                     std::ofstream clearFile("note.txt", std::ios::trunc);
                     clearFile.close();
                     action = 2;
+                    SetEmotion(4);
                     noteWindow.close();
                 }
             }
